@@ -1,0 +1,4 @@
+Copy src files and scripts folder into your project. From project root run:
+node scripts/download-photos.mjs
+npm run dev
+The script needs internet and searches Wikimedia Commons for licensed JPEGs. Review each downloaded photo for subject accuracy, cultural suitability and license/attribution requirements before publishing. Replace unsuitable files with approved photos using the same numeric filenames. Existing local photos are never overwritten. See src/photo-sources.mjs for mapping. No photographs are bundled; this environment could not download them. Missing photos show an explicit placeholder, not a blank gradient. Hero and other files unchanged.

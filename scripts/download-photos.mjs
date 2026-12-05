@@ -1,0 +1,11 @@
+import {queries} from '../src/photo-sources.mjs';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import sharp from 'sharp';
+await mkdir('public/photos',{recursive:true});
+let credits={};try{credits=JSON.parse(await readFile('public/photos/credits.json','utf8'))}catch{}
+const fixed={5:'File:Hindi Manuscript 683, folio 66b Wellcome L0023887.jpg',8:'File:Hindi Manuscript 341, folio 4a Wellcome L0024633.jpg',40:'File:Hindi Manuscript 683, folio 66b Wellcome L0023887.jpg',50:'File:Hindi Manuscript 341, folio 4a Wellcome L0024633.jpg'};
+const headers={'User-Agent':'GoldenOraclePhotoSetup/1.0 (local website asset preparation)'};
+async function get(url){const r=await fetch(url,{headers,signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('HTTP '+r.status);return r}
+let failures=0;const queue=Object.entries(queries);
+async function worker(){while(queue.length){const [id,q]=queue.shift();try{const p=new URLSearchParams({action:'query',prop:'imageinfo',iiprop:'url|mime|extmetadata',iiurlwidth:'960',format:'json'});if(fixed[id])p.set('titles',fixed[id]);else for(const [k,v] of Object.entries({generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'15'}))p.set(k,v);const data=await (await get('https://commons.wikimedia.org/w/api.php?'+p)).json();const page=Object.values(data.query?.pages||{}).sort((a,b)=>a.index-b.index).find(x=>{const i=x.imageinfo?.[0];return i?.mime==='image/jpeg'&&i.thumburl&&/^(CC BY|CC0|Public domain)/i.test(i.extmetadata?.LicenseShortName?.value||'')});if(!page)throw Error('No licensed photograph found');const i=page.imageinfo[0];const bytes=Buffer.from(await (await get(i.thumburl)).arrayBuffer());await sharp(bytes).rotate().resize({width:900,height:700,fit:'inside',withoutEnlargement:true}).webp({quality:78}).toFile(`public/photos/${id}.webp`);credits[id]={title:page.title,source:i.descriptionurl,artist:i.extmetadata?.Artist?.value,license:i.extmetadata?.LicenseShortName?.value,licenseUrl:i.extmetadata?.LicenseUrl?.value,changes:'Resized and converted to WebP'};console.log('Saved',id,q)}catch(e){failures++;console.error('FAILED',id,q,e.message)}}}
+await Promise.all([worker(),worker(),worker()]);await writeFile('public/photos/credits.json',JSON.stringify(credits,null,2));if(failures)process.exitCode=1;
