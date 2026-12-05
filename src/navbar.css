@@ -1,0 +1,147 @@
+.top:has(+ .oracle-nav) { display: none; }
+
+header.oracle-nav {
+  gap: 24px;
+  padding: 7px max(5vw, calc((100vw - 1320px) / 2));
+  border-top: 3px solid #d83248;
+  background: #fff;
+  color: #172137;
+  border-bottom: 1px solid #ece9eb;
+  box-shadow: 0 8px 28px #4d342014;
+}
+
+.oracle-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: bold clamp(18px, 2vw, 25px)/1.12 Georgia, serif;
+}
+
+.oracle-nav-brand small {
+  display: block;
+  margin-top: 3px;
+  font: 600 9px/1.3 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+.oracle-nav-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid #e5aab3;
+  border-radius: 50%;
+  background: #fff0f2;
+  color: #a5213b;
+  font-size: 30px;
+}
+
+.oracle-nav nav { gap: 4px; }
+
+.oracle-nav nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px clamp(6px, .85vw, 14px);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.oracle-nav nav a:hover,
+.oracle-nav nav a.active {
+  background: #fff0f2;
+  color: #a5213b;
+}
+
+.oracle-nav nav .oracle-nav-book {
+  gap: 8px;
+  margin-left: 8px;
+  padding-inline: 18px;
+  background: #421e3e;
+  color: #fff;
+  font-weight: 700;
+}
+
+.oracle-nav nav .oracle-nav-book:hover { background: #743759; color: #fff; }
+
+.oracle-nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #e5aab3;
+  border-radius: 12px;
+  background: #fff0f2;
+  color: #172137;
+  font-size: 22px;
+}
+
+header.oracle-nav { border-top-color: #ba6c85; gap: clamp(8px, 1.5vw, 24px); }
+.oracle-nav-brand { color: #421e3e; white-space: nowrap; }
+.oracle-nav-brand small { color: #743759; letter-spacing: .07em; }
+.oracle-nav .oracle-nav-mark {
+  display: block;
+  object-fit: contain;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.oracle-nav nav { font-weight: 650; }
+.oracle-nav nav a.active { background: #faedf2; color: #743759; }
+.oracle-nav-social { color: #743759; font-size: .875rem; font-weight: 650; }
+.oracle-nav-group { position: relative; }
+.oracle-nav-disclosure {
+  min-height: 44px;
+  padding: 8px clamp(6px, .85vw, 14px);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+.oracle-nav-disclosure:hover,
+.oracle-nav-disclosure[aria-expanded='true'] { background: #faedf2; color: #743759; }
+.oracle-nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(240px, 75vw);
+  max-height: min(55dvh, 370px);
+  overflow: auto;
+  padding: 7px;
+  border: 1px solid #ece9eb;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 28px #2620441f;
+}
+.oracle-nav nav .oracle-nav-dropdown a { display: flex; white-space: normal; }
+@media (max-width: 1240px) {
+  .oracle-nav-toggle { display: grid; }
+  .oracle-nav nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    align-items: stretch;
+    flex-direction: column;
+    max-height: min(70dvh, 500px);
+    overflow-y: auto;
+    padding: 10px 5vw 16px;
+    background: #fff;
+    border-bottom: 1px solid #ece9eb;
+  }
+  .oracle-nav nav.open { display: flex; }
+  .oracle-nav nav .oracle-nav-book { margin: 5px 0 0; justify-content: center; }
+  .oracle-nav-dropdown { position: static; width: 100%; max-height: none; box-shadow: none; }
+  .oracle-nav-disclosure { width: 100%; text-align: left; }
+}
+@media (max-width: 420px) {
+  .oracle-nav .oracle-nav-mark { flex-basis: 42px; width: 42px; height: 42px; }
+  .oracle-nav-brand { gap: 7px; }
+  .oracle-nav-brand small { font-size: 8px; }
+}

@@ -1,0 +1,83 @@
+.veera-about {
+  --about-plum: #421e3e;
+  --about-rose: #ffc1b1;
+  color: #43253f;
+  background: #fff8f4;
+}
+
+.about-hero, .about-section, .about-guides { padding: clamp(36px, 6vw, 86px) max(6%, calc((100% - 1240px) / 2)); }
+.about-hero, .about-preparation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+
+.about-hero {
+  color: #fff7f1;
+  background: radial-gradient(ellipse at 90% 10%, #743759, transparent 72%), var(--about-plum);
+}
+
+.about-hero h1 { margin: 0 0 16px; font-size: clamp(2.6rem, 5vw, 5.1rem); text-wrap: balance; }
+.about-hero h1 span { display: block; color: var(--about-rose); font-size: .60em; line-height: 1.12; }
+.about-hero p { max-width: 50ch; }
+.about-image { overflow: hidden; aspect-ratio: 1.55; border-radius: 28px 8px 28px 8px; background: #e1cdd8; }
+.about-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.about-hero .about-image { box-shadow: 0 0 0 1px #ffffff42, 0 16px 34px #1c091c42; }
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--about-rose);
+  color: var(--about-plum);
+  font-weight: 750;
+}
+.about-link:hover { background: #ffd4c8; }
+.about-preparation .about-link { background: var(--about-plum); color: #fff7f1; }
+.about-preparation .about-link:hover { background: #683751; }
+
+.about-values-section, .about-faq { background: linear-gradient(135deg, #f9f0f4, #f2e1e9); }
+.about-section h2 { color: var(--about-plum); text-wrap: balance; }
+.about-value-grid, .about-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.about-value-grid article {
+  height: 100%;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid #e2cbd8;
+  border-top: 3px solid #b96f91;
+  border-radius: 16px;
+  background: #fffaf8;
+}
+.about-value-grid h3, .about-guide-grid h3 { color: #683751; }
+.about-value-grid p { margin-bottom: 0; }
+.about-preparation { background: #fff8f4; }
+.about-preparation ul { padding-left: 1.2em; margin: 0 0 20px; }
+.about-preparation li + li { margin-top: 8px; }
+.about-preparation li::marker { color: #9a5277; }
+.about-guide-grid a {
+  display: block;
+  height: 100%;
+  padding: 17px 15px;
+  border: 1px solid #e2cbd8;
+  border-radius: 12px;
+  background: #fffafd;
+}
+.about-guide-grid a:hover { background: #f5e7ef; }
+.about-guide-grid h3 { margin: 0; font-size: 1.25rem; }
+.about-faq .go-faq-panel { max-width: none; margin-bottom: 0; }
+
+@media (max-width: 740px) {
+  .about-hero, .about-preparation, .about-value-grid, .about-guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .veera-about .go-live { animation: about-rise .6s ease-out var(--delay) both; }
+}
+
+@keyframes about-rise {
+  from { opacity: .3; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}

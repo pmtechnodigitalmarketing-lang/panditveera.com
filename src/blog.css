@@ -1,0 +1,58 @@
+.veera-blog { background: #fff8f4; color: #43253f; }
+.veera-blog-hero {
+  position: static;
+  display: block;
+  padding: clamp(38px, 6vw, 85px) max(6%, calc((100% - 1120px) / 2));
+  background: radial-gradient(ellipse at 90% 0%, #743759, transparent 70%), #421e3e;
+  border: 0;
+  color: #fff7f1;
+}
+.veera-blog-hero h1 { margin: 0 0 12px; font-size: clamp(2.5rem, 5vw, 4.95rem); text-wrap: balance; }
+.veera-blog-hero p { margin: 0; max-width: 63ch; color: #f9dfdb; }
+.veera-blog-hero a { display: inline-block; margin-bottom: 14px; color: #ffc1b1; }
+
+.veera-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  padding: clamp(28px, 5vw, 65px) max(6%, calc((100% - 1120px) / 2));
+}
+
+.veera-blog-card a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e1cdd8;
+  border-radius: 18px;
+  background: #fffdfb;
+  color: inherit;
+}
+.veera-blog-card img { display: block; width: 100%; aspect-ratio: 1.7; object-fit: cover; }
+.veera-blog-card-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(16px, 2.5vw, 28px); }
+.veera-blog-card-copy h2 { margin: 8px 0; font-size: clamp(1.45rem, 2.5vw, 2rem); }
+.veera-blog-card-copy p { margin: 0 0 18px; }
+.veera-blog-card-copy small, .veera-blog-card-copy > span { color: #843e62; font-weight: 750; }
+.veera-blog-card-copy > span { margin-top: auto; }
+.veera-blog-card a:hover .veera-blog-card-copy > span { text-decoration: underline; }
+
+.veera-article-body { width: min(88%, 760px); margin-inline: auto; padding-block: clamp(30px, 5vw, 68px); }
+.veera-article-body > img { display: block; width: 100%; aspect-ratio: 1.8; object-fit: cover; border-radius: 18px; }
+.veera-article-intro { margin-top: 22px; font-size: 1.12rem; }
+.veera-article-body section { margin-block: 24px; }
+.veera-article-body section h2, .veera-blog-related h2 { margin-bottom: 8px; font-size: clamp(1.4rem, 3vw, 2rem); }
+.veera-article-body section p { margin: 0; }
+.veera-blog-service { display: inline-block; padding: 10px 14px; border-radius: 9px; background: #ffc1b1; font-weight: 750; }
+.veera-blog-service:hover { background: #ffd6cc; }
+.veera-blog-related { display: grid; justify-items: start; gap: 5px; margin-top: 28px; border-top: 1px solid #e1cdd8; padding-top: 20px; }
+.veera-blog-related a { color: #843e62; text-decoration: underline; }
+
+@media (max-width: 760px) { .veera-blog-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) {
+  .veera-blog-card { animation: blog-card-in .57s ease-out both; }
+  .veera-blog-card:nth-child(2) { animation-delay: .08s; }
+  .veera-blog-card:nth-child(3) { animation-delay: .16s; }
+  .veera-blog-card a { transition: transform .2s ease, box-shadow .2s ease; }
+  .veera-blog-card a:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #421e3e16; }
+}
+@keyframes blog-card-in { from { opacity: .25; transform: translateY(15px); } to { opacity: 1; transform: none; } }

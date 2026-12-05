@@ -1,0 +1,71 @@
+.reading-assistant { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30; }
+.assistant-launcher, .assistant-form button {
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid #643653;
+  border-radius: 24px;
+  background: #421e3e;
+  color: #fff7f1;
+  font-weight: 700;
+}
+.assistant-launcher span { color: #ffc1b1; }
+.assistant-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: min(390px, calc(100vw - 32px));
+  max-height: min(570px, calc(100dvh - 86px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border: 1px solid #dfc4d4;
+  border-radius: 15px;
+  background: #fff8f4;
+  color: #43253f;
+  box-shadow: 0 18px 42px #421e3e35;
+}
+.assistant-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.assistant-heading h2 { margin: 0; font: 700 1.3rem Georgia, serif; }
+.assistant-heading button {
+  flex: 0 0 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: #f4e3eb;
+  color: #43253f;
+  font-size: 1.3rem;
+}
+.assistant-intro { margin: 6px 0 10px; font-size: .94rem; }
+.assistant-topics { display: flex; flex-wrap: wrap; gap: 5px; }
+.assistant-topics button {
+  min-height: 40px;
+  padding: 5px 10px;
+  border: 1px solid #d6b3c7;
+  border-radius: 20px;
+  background: #fffdfb;
+  color: #613451;
+  font-size: .87rem;
+}
+.assistant-topics button[aria-pressed='true'] { background: #743759; color: #fff7f1; }
+.assistant-response { overflow-wrap: anywhere; }
+.assistant-question { margin: 12px 0 5px; font-weight: 650; }
+.assistant-answer { margin-top: 10px; padding: 10px; border-radius: 10px; background: #f5e7ee; }
+.assistant-answer p { margin: 0 0 5px; font-size: .92rem; }
+.assistant-answer a, .assistant-whatsapp { color: #79395f; text-decoration: underline; font-weight: 650; }
+.assistant-form { margin-top: 12px; }
+.assistant-form label { display: block; margin-bottom: 4px; font-size: .87rem; font-weight: 650; }
+.assistant-form > div { display: flex; gap: 7px; }
+.assistant-form input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #c9a1b9;
+  border-radius: 8px;
+  background: #fff;
+  color: #43253f;
+}
+.assistant-form button { border-radius: 8px; }
+.assistant-whatsapp { display: inline-block; margin-top: 10px; font-size: .84rem; }
+.reading-assistant :is(a, button, input):focus-visible { outline: 2px solid #95577e; outline-offset: 2px; }

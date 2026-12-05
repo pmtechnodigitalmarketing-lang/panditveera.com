@@ -4,3 +4,118 @@
 /* Royal Amber editorial redesign */
 .go-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.go-service{display:grid;grid-template-columns:44% 56%;min-height:250px;border-radius:24px 4px 24px 4px;overflow:hidden;background:#fff9ed;box-shadow:0 8px 28px #74351d18}.go-service .go-photo{height:100%;min-height:250px;border-radius:0;clip-path:none}.go-service-copy{border:0;padding:25px 22px;align-self:center}.go-service-copy h3{font-size:clamp(1.25rem,2vw,1.8rem)}.go-service-copy p{font-size:.95rem}.go-services>.go-bloom:nth-child(4n+3) .go-service,.go-services>.go-bloom:nth-child(4n+4) .go-service{grid-template-columns:56% 44%}.go-services>.go-bloom:nth-child(4n+3) .go-photo,.go-services>.go-bloom:nth-child(4n+4) .go-photo{grid-column:2;grid-row:1}.go-services>.go-bloom:nth-child(4n+3) .go-service-copy,.go-services>.go-bloom:nth-child(4n+4) .go-service-copy{grid-column:1;grid-row:1}.go-photo{background:#f5d5a5}.go-photo-missing{height:100%;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:15px;color:#74351d;background:radial-gradient(circle,#fff0d6,#f5d5a5)}.go-photo-missing svg{width:70px;height:70px;color:#a84c20}.go-photo-missing small{font-size:11px}.go-heritage{padding:0 22px 22px 0}.go-heritage .go-photo{border-radius:8px 110px 8px 8px}.go-outline{border-radius:8px 110px 8px 8px;transform:translate(14px,14px);border:2px solid #df7925}.go-path:before{border-top:3px solid #df7925;top:110px}.go-petal{width:220px;height:220px;border-radius:50%;transform:none;padding:9px;background:repeating-conic-gradient(#ffca55 0deg 18deg,#df7925 18deg 36deg)}.go-petal .go-photo{border-radius:50%}.go-live .go-petal{animation:petalOpen .65s both;animation-delay:var(--delay)}@keyframes petalOpen{from{transform:scale(.65) rotate(-22deg)}to{transform:scale(1) rotate(0)}}.go-cities{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.go-city{height:auto;min-height:250px;border-radius:14px;display:flex;flex-direction:column;background:#fff9ed;color:#74351d;box-shadow:0 6px 20px #74351d18}.go-city .go-photo{position:relative;height:180px;inset:auto}.go-city:after{display:none}.go-city>div:last-child{position:relative;padding:16px}.go-city h3,.go-city:hover{color:#74351d}.go-city small,.go-city span{color:#a84c20}.go-city small{font-size:10px;letter-spacing:.08em}.go-live .go-photo{animation:goBloomNew .55s both;animation-delay:var(--delay)}@keyframes goBloomNew{from{clip-path:circle(10% at 50% 50%);transform:scale(.92)}to{clip-path:circle(100% at 50% 50%);transform:none}}@media(max-width:950px){.go-cities{grid-template-columns:repeat(2,minmax(0,1fr))}.go-services{grid-template-columns:1fr}}@media(max-width:560px){.go-cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.go-city .go-photo{height:125px;min-height:125px}.go-city>div:last-child{padding:10px}.go-city h3{font-size:1.15rem}.go-service,.go-services>.go-bloom:nth-child(n) .go-service{display:flex;flex-direction:column}.go-service .go-photo{height:210px;min-height:210px}.go-service-copy{align-self:stretch}.go-path:before{display:none}}@media(prefers-reduced-motion:reduce){.go-live .go-petal{animation:none!important}}
 .go-photo{position:relative}.go-photo-credit{position:absolute;bottom:0;left:0;right:0;background:#fff5e5e8;color:#74351d;font-size:10px;padding:3px 6px;pointer-events:none}
+
+.featured-readings {
+  padding: clamp(50px, 7vw, 105px) 7%;
+  background: linear-gradient(145deg, #fffaf2, #f4dec9);
+  color: #35251d;
+}
+
+.featured-readings-inner { max-width: 1320px; margin-inline: auto; }
+.featured-readings h2, .reading-approach h2 { text-wrap: balance; }
+.featured-readings-intro { max-width: 63ch; margin: 0 0 32px; color: #5e473b; }
+.featured-readings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-bottom: 28px;
+}
+
+.featured-reading-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dfc4ae;
+  border-radius: 18px;
+  background: #fffdf8;
+  box-shadow: 0 7px 22px #70463212;
+}
+
+.featured-reading-image { aspect-ratio: 1.75; overflow: hidden; background: #ead8c8; }
+.featured-reading-image img, .reading-approach-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-reading-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(17px, 2.2vw, 27px); }
+.featured-reading-copy h3 { margin-bottom: 10px; font-size: clamp(1.28rem, 2vw, 1.75rem); }
+.featured-reading-copy p { margin: 0 0 16px; color: #5e473b; }
+.featured-reading-copy a { align-self: flex-start; margin-top: auto; padding-block: 5px; color: #963c21; font-weight: 750; }
+.featured-reading-copy a:hover { text-decoration: underline; }
+.featured-reading-copy a span { display: inline-block; margin-left: 3px; }
+.featured-readings-button {
+  display: inline-block;
+  padding: 10px 17px;
+  border: 1px solid #973e22;
+  border-radius: 30px;
+  color: #8a361d;
+  font-weight: 700;
+}
+.featured-readings-button:hover { background: #f6e5d7; }
+
+.reading-approach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 86px);
+  padding: clamp(48px, 7vw, 100px) max(7%, calc((100% - 1320px) / 2));
+  background: #fffaf2;
+  color: #35251d;
+}
+
+.reading-approach-image { aspect-ratio: 1.35; overflow: hidden; border-radius: 22px; box-shadow: 0 12px 30px #70463222; }
+.reading-approach p { color: #5e473b; }
+
+@media (max-width: 1000px) {
+  .featured-readings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .featured-readings-grid, .reading-approach { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .featured-reading-card, .featured-reading-image img, .featured-reading-copy a span { transition: transform .26s ease; }
+  .featured-reading-card:hover, .featured-reading-card:focus-within { transform: translateY(-4px); }
+  .featured-reading-card:hover img { transform: scale(1.045); }
+  .featured-reading-copy a:hover span { transform: translate(3px, -2px); }
+}
+
+.featured-readings h2 span, .reading-approach h2 span { color: #a04522; }
+
+.featured-reading-card {
+  --reading-accent: #913f27;
+  --reading-tint: #faeee6;
+}
+
+.featured-reading-card[data-service='love-and-relationship-guidance'] { --reading-accent: #a02d54; --reading-tint: #fbedf2; }
+.featured-reading-card[data-service='tarot-card-reading'] { --reading-accent: #454995; --reading-tint: #efeffb; }
+.featured-reading-card[data-service='psychic-reading'] { --reading-accent: #714087; --reading-tint: #f5edf8; }
+.featured-reading-card[data-service='black-magic-concerns'] { --reading-accent: #9e461b; --reading-tint: #fbefe3; }
+.featured-reading-card[data-service='marriage-and-compatibility'] { --reading-accent: #922d36; --reading-tint: #faecec; }
+.featured-reading-card[data-service='vedic-astrology'] { --reading-accent: #246456; --reading-tint: #edf6ef; }
+
+.featured-reading-copy { border-top: 3px solid var(--reading-accent); background: linear-gradient(160deg, var(--reading-tint), #fffdf8 75%); }
+.featured-reading-copy h3, .featured-reading-copy a { color: var(--reading-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .featured-readings-grid > .go-live,
+  .featured-readings-heading.go-live,
+  .reading-approach-copy.go-live {
+    animation: reading-rise .62s cubic-bezier(.2, .7, .25, 1) var(--delay) both;
+  }
+
+  .reading-approach-image.go-live { animation: reading-slide .68s ease-out both; }
+}
+
+@keyframes reading-rise {
+  from { opacity: .25; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes reading-slide {
+  from { opacity: .3; transform: translateX(-20px); }
+  to { opacity: 1; transform: none; }
+}
