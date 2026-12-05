@@ -133,6 +133,7 @@ header.oracle-nav { border-top-color: #ba6c85; gap: clamp(8px, 1.5vw, 24px); }
     overflow-y: auto;
     padding: 10px 5vw 16px;
     background: #fff;
+    color: #421e3e;
     border-bottom: 1px solid #ece9eb;
   }
   .oracle-nav nav.open { display: flex; }
